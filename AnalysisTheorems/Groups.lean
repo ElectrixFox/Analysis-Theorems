@@ -1,16 +1,14 @@
 import Mathlib
 
-class Mgroup (G : Type) extends Mul G, One G, Inv G where
-mul_assoc (a b c : G) : (a * b) * c = a * (b * c)
-one_mul (a : G) : 1 * a = a
-mul_one (a : G) : a * 1 = a
-mul_left_inv (a : G) : a⁻¹ * a = 1
-mul_right_inv (a : G) : a * a⁻¹ = 1
+structure MyGroup (G : Type u) where
+  op : G → G → G
+  assoc : ∀ f g h : G, op (op g f) h = op g (op f h)
+  exists_identity : ∃ e : G, ∀ g : G, op e g = g ∧ op g e = g
+  exists_inverses : ∃ e : G, (∀ g : G, op e g = g ∧ op g e = g) ∧ ∀ g : G, ∃ h : G, op g h = e ∧ op h g = e
 
-def abelian (G : Type) [Mgroup G] : Prop := ∀ (x : G) (y : G), x * y = y * x
+structure MyAbelianGroup (G : Type u) extends MyGroup G where
+  comm : ∀ g h : G, op g h = op h g
 
-lemma grp_unique_id (G : Type) [Mgroup G] (e1 e2 : G) (he1 : ∀ (x : G), e1 * x = x ∧ x = x * e1) (he2 : ∀ (x : G), e2 * x = x ∧ x = x * e2) : e1 = e2 := by
-  specialize he1 e2
-  specialize he2 e1
-  rw [←he1.right, ←he2.right] at he1
-  apply he1.left
+theorem MyGroup.closure {G : Type u} (γ : MyGroup G) (f g : G) : ∃ x : G, x = γ.op f g := ⟨_, rfl⟩
+
+variable {G : Type u} (γ : MyGroup G)

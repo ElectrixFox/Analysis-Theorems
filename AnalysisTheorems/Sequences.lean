@@ -454,7 +454,7 @@ def seq_mono_inc {α : Type} [LE α] (x : ℕ → α) : Prop := ∀ (m n : ℕ),
 /- Monotone decreasing sequence for type ℕ → α -/
 def seq_mono_dec {α : Type} [LE α] (x : ℕ → α) : Prop := ∀ (m n : ℕ), m ≥ n → x m ≥ x n
 
-theorem seq_boundmonoinc_conv (x : ℕ → ℝ) (l : ℝ) (hx : seq_mono_inc x) : seq_is_limit x l := by
+theorem seq_boundmonoinc_conv (x : ℕ → ℝ) (l : ℝ) (hx : seq_mono_inc x) (hb : seq_bounded x) : seq_is_limit x l := by
   sorry
 
 /- If x is bounded and monotonically increasing or decreasing then it converges -/
